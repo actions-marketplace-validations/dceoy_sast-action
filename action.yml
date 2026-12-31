@@ -92,7 +92,7 @@ runs:
     # Installing them here first lets the action cache them; it saves no cache without an installation.
     - name: Set up the scanner with mise
       if: steps.prepare.outputs.scanner-tool != ''
-      uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01  # v5.6.2
+      uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28  # v5.7.0
       env:
         MISE_NO_CONFIG: 'true'
         # Without a value, the action makes mise trust the checkout in every later step of the job.
@@ -204,7 +204,7 @@ runs:
     # Apart from the scanner, so that a failed installation stops neither the scan nor the severity check.
     - name: Set up reviewdog with mise
       if: steps.prepare.outputs.report-tool != ''
-      uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01  # v5.6.2
+      uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28  # v5.7.0
       continue-on-error: true
       env:
         MISE_NO_CONFIG: 'true'
